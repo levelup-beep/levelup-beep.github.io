@@ -80,6 +80,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0f1423;font-family:sy
 .a-light{animation:light 2s ease-in-out infinite}
 @keyframes light{0%,100%{opacity:1}50%{opacity:.35}}
 .a-hop{animation:hop 1.8s ease-in-out infinite}
+.a-flap{animation:flap .5s ease-in-out infinite alternate}
+@keyframes flap{0%{transform:scaleX(1)}100%{transform:scaleX(.55)}}
+.a-drip{animation:drip 1.4s ease-in infinite}
+@keyframes drip{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(26px);opacity:0}}
 @keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -7px}}
 .spark{position:absolute;font-size:clamp(50px,12vmin,140px);transform:translate(-50%,0);animation:spark 1.1s ease-out forwards;pointer-events:none}
@@ -580,10 +584,144 @@ var TREASURES={
 };
 /* Platzhalter für Jahreszeiten, die noch keine Zeichnungen haben */
 function emojiTreasure(e,n){return {n:n,svg:'<text x="50" y="58" font-size="68" text-anchor="middle" dominant-baseline="middle">'+e+'</text>'}}
-[["f1","🦋","Schmetterling"],["f2","🌷","Tulpen"],["f3","🐇","Hase"],["f4","🐣","Küken"],["f5","🐝","Biene"],["f6","🌸","Kirschblüte"],
- ["s1","🪁","Drachen"],["s2","🌻","Sonnenblume"],["s3","🐸","Frosch"],["s4","🍉","Wassermelone"],["s5","🐚","Muschel"],["s6","🍦","Eis"],
- ["h1","🍁","Ahornblatt"],["h2","🍄","Pilz"],["h3","🦔","Igel"],["h4","🎃","Kürbis"],["h5","🌰","Kastanie"],["h6","🦉","Eule"]
-].forEach(function(a){TREASURES[a[0]]=emojiTreasure(a[1],a[2])});
+/* ---------- Frühling, Sommer, Herbst ---------- */
+function shadow(rx){return '<ellipse cx="50" cy="93" rx="'+rx+'" ry="4" fill="#000" opacity=".12"/>'}
+function tulip(x,y,c,d){return '<g class="a-sway" style="transform-origin:'+x+'px 92px;animation-delay:'+d+'s"><path d="M'+x+' 92 V'+(y+6)+'" stroke="#4fa65a" stroke-width="4" stroke-linecap="round"/>'+
+  '<path d="M'+(x-10)+' '+y+' C'+(x-12)+' '+(y-14)+' '+(x-6)+' '+(y-18)+' '+(x-4)+' '+(y-12)+' L'+x+' '+(y-18)+' L'+(x+4)+' '+(y-12)+' C'+(x+6)+' '+(y-18)+' '+(x+12)+' '+(y-14)+' '+(x+10)+' '+y+' C'+(x+8)+' '+(y+10)+' '+(x-8)+' '+(y+10)+' '+(x-10)+' '+y+'Z" fill="'+c+'"/></g>'}
+Object.assign(TREASURES,{
+  /* Frühling */
+  schmetterling:{n:"Schmetterling",svg:
+    '<g class="a-flap" style="transform-origin:50px 50px"><ellipse cx="31" cy="38" rx="21" ry="17" fill="#ff7aa8"/><ellipse cx="69" cy="38" rx="21" ry="17" fill="#ff7aa8"/>'+
+    '<ellipse cx="35" cy="66" rx="15" ry="13" fill="#ffb3cf"/><ellipse cx="65" cy="66" rx="15" ry="13" fill="#ffb3cf"/>'+
+    '<circle cx="29" cy="36" r="6" fill="#fff" opacity=".85"/><circle cx="71" cy="36" r="6" fill="#fff" opacity=".85"/><circle cx="36" cy="68" r="4" fill="#ffd23f"/><circle cx="64" cy="68" r="4" fill="#ffd23f"/></g>'+
+    '<ellipse cx="50" cy="56" rx="6" ry="24" fill="#5a3a5a"/><circle cx="50" cy="28" r="9" fill="#5a3a5a"/>'+
+    '<path d="M46 21 Q41 9 34 9 M54 21 Q59 9 66 9" stroke="#5a3a5a" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="34" cy="9" r="3.2" fill="#5a3a5a"/><circle cx="66" cy="9" r="3.2" fill="#5a3a5a"/>'+
+    '<circle cx="46.5" cy="27" r="2" fill="#fff"/><circle cx="53.5" cy="27" r="2" fill="#fff"/><path d="M47 32 Q50 34.5 53 32" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>'},
+  tulpen:{n:"Tulpen",svg:shadow(30)+
+    '<ellipse cx="34" cy="80" rx="5" ry="14" transform="rotate(-30 34 80)" fill="#5fb85f"/><ellipse cx="66" cy="80" rx="5" ry="14" transform="rotate(30 66 80)" fill="#5fb85f"/>'+
+    tulip(30,46,"#ff7aa8",0)+tulip(50,32,"#ffd23f",.4)+tulip(70,48,"#e8465a",.8)},
+  hase:{n:"Hase",svg:shadow(26)+
+    '<g class="a-wag" style="transform-origin:40px 40px"><ellipse cx="38" cy="20" rx="7" ry="20" fill="#eef1f5"/><ellipse cx="38" cy="21" rx="3.5" ry="14" fill="#ffc2d6"/></g>'+
+    '<g class="a-wag" style="transform-origin:60px 40px;animation-delay:.5s"><ellipse cx="62" cy="20" rx="7" ry="20" fill="#eef1f5"/><ellipse cx="62" cy="21" rx="3.5" ry="14" fill="#ffc2d6"/></g>'+
+    '<circle cx="76" cy="80" r="8" fill="#fff"/><ellipse cx="50" cy="74" rx="24" ry="20" fill="#eef1f5"/><ellipse cx="50" cy="78" rx="12" ry="13" fill="#fff"/>'+
+    '<circle cx="50" cy="46" r="19" fill="#eef1f5"/>'+eyes(43,57,44,3)+'<ellipse cx="50" cy="51" rx="3" ry="2.2" fill="#ff7aa8"/>'+
+    '<path d="M50 53 V56 M50 56 Q46 59 44 57 M50 56 Q54 59 56 57" stroke="'+INK+'" stroke-width="1.6" fill="none" stroke-linecap="round"/>'+cheeks(38,62,52)+
+    '<ellipse cx="40" cy="92" rx="8" ry="4" fill="#fff"/><ellipse cx="60" cy="92" rx="8" ry="4" fill="#fff"/>'},
+  kueken:{n:"Küken",svg:'<g class="a-hop">'+shadow(24)+
+    '<circle cx="50" cy="54" r="26" fill="#ffd23f"/><ellipse cx="72" cy="58" rx="7" ry="10" transform="rotate(-25 72 58)" fill="#f2b81f"/>'+
+    '<path d="M48 26 Q52 18 50 14 M50 26 Q56 20 58 18" stroke="#f2b81f" stroke-width="3" fill="none" stroke-linecap="round"/>'+
+    eyes(42,58,48,3)+'<path d="M45 54 L55 54 L50 61Z" fill="#ff8a1f"/>'+cheeks(36,64,56)+
+    '<path d="M22 66 L28 60 L34 68 L40 60 L46 68 L52 60 L58 68 L64 60 L70 68 L76 60 L80 66 C80 84 70 92 50 92 C30 92 20 84 22 66Z" fill="#fff"/>'+
+    '<path d="M22 66 L28 60 L34 68 L40 60 L46 68 L52 60 L58 68 L64 60 L70 68 L76 60 L80 66" stroke="#e3e9f0" stroke-width="2" fill="none"/></g>'},
+  biene:{n:"Biene",svg:'<g class="a-hop">'+
+    '<g class="a-flap" style="transform-origin:50px 40px"><ellipse cx="38" cy="30" rx="13" ry="17" transform="rotate(-25 38 30)" fill="#e6f4ff" opacity=".9"/><ellipse cx="62" cy="30" rx="13" ry="17" transform="rotate(25 62 30)" fill="#e6f4ff" opacity=".9"/></g>'+
+    '<path d="M80 60 L90 62 L80 66Z" fill="'+INK+'"/><ellipse cx="54" cy="62" rx="28" ry="21" fill="#ffd23f"/>'+
+    '<path d="M50 42 C46 50 46 74 50 82 L58 82 C54 74 54 50 58 42Z M66 45 C62 52 62 72 66 79 L72 76 C69 70 69 54 72 48Z" fill="'+INK+'"/>'+
+    '<circle cx="32" cy="58" r="16" fill="#ffd23f"/>'+eyes(26,38,55,2.8)+'<path d="M27 63 Q32 67 37 63" stroke="'+INK+'" stroke-width="2.2" fill="none" stroke-linecap="round"/>'+cheeks(22,42,62)+
+    '<path d="M28 43 Q24 32 18 30 M36 43 Q38 32 44 30" stroke="'+INK+'" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="18" cy="30" r="2.6" fill="'+INK+'"/><circle cx="44" cy="30" r="2.6" fill="'+INK+'"/></g>'},
+  marienkaefer:{n:"Marienkäfer",svg:'<g class="a-hop">'+shadow(30)+
+    '<path d="M20 70 C20 44 34 34 50 34 C66 34 80 44 80 70 Z" fill="#e8465a"/><path d="M50 34 V70" stroke="'+INK+'" stroke-width="2.5"/>'+
+    '<circle cx="35" cy="52" r="5" fill="'+INK+'"/><circle cx="65" cy="52" r="5" fill="'+INK+'"/><circle cx="30" cy="64" r="3.6" fill="'+INK+'"/><circle cx="70" cy="64" r="3.6" fill="'+INK+'"/><circle cx="42" cy="42" r="3" fill="'+INK+'"/><circle cx="58" cy="42" r="3" fill="'+INK+'"/>'+
+    '<path d="M18 70 H82" stroke="'+INK+'" stroke-width="4" stroke-linecap="round"/><path d="M28 72 L22 82 M50 72 V84 M72 72 L78 82" stroke="'+INK+'" stroke-width="3" stroke-linecap="round"/>'+
+    '<circle cx="50" cy="32" r="14" fill="'+INK+'"/><circle cx="44" cy="29" r="4" fill="#fff"/><circle cx="56" cy="29" r="4" fill="#fff"/><circle cx="45" cy="30" r="2" fill="'+INK+'"/><circle cx="57" cy="30" r="2" fill="'+INK+'"/>'+
+    '<path d="M45 37 Q50 40 55 37" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M44 20 Q40 12 34 12 M56 20 Q60 12 66 12" stroke="'+INK+'" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>'},
+  schnecke:{n:"Schnecke",svg:'<g class="a-sway" style="transform-origin:50px 92px">'+shadow(36)+
+    '<path d="M12 88 C12 78 20 74 30 74 L78 74 C88 74 90 88 80 90 L18 90 C14 90 12 89 12 88Z" fill="#c9d98a"/>'+
+    '<path d="M22 76 V52 M30 76 V50" stroke="#c9d98a" stroke-width="5" stroke-linecap="round"/><circle cx="22" cy="50" r="5" fill="#fff"/><circle cx="30" cy="48" r="5" fill="#fff"/><circle cx="23" cy="51" r="2.4" fill="'+INK+'"/><circle cx="31" cy="49" r="2.4" fill="'+INK+'"/>'+
+    '<path d="M20 82 Q24 85 28 82" stroke="'+INK+'" stroke-width="2" fill="none" stroke-linecap="round"/>'+
+    '<circle cx="60" cy="56" r="24" fill="#e8a65a"/><path d="M60 56 m0 -4 a4 4 0 1 1 -4 4 a8 8 0 1 1 8 8 a12 12 0 1 1 -12 -12 a16 16 0 1 1 16 16" stroke="#b5651d" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>'},
+  giesskanne:{n:"Gießkanne",svg:shadow(30)+
+    '<path d="M30 38 C30 24 62 24 62 38" fill="none" stroke="#3aa6a0" stroke-width="6" stroke-linecap="round"/>'+
+    '<path d="M24 40 L68 40 L64 86 C64 89 62 91 59 91 L33 91 C30 91 28 89 28 86Z" fill="#4fc1b9"/><rect x="22" y="36" width="48" height="8" rx="4" fill="#3aa6a0"/>'+
+    '<path d="M66 70 L88 46" stroke="#4fc1b9" stroke-width="8" stroke-linecap="round"/><rect x="82" y="38" width="12" height="10" rx="3" transform="rotate(-45 88 43)" fill="#3aa6a0"/>'+
+    '<circle cx="36" cy="62" r="5" fill="#fff" opacity=".9"/><circle cx="46" cy="70" r="4" fill="#ff7aa8"/><circle cx="54" cy="58" r="4" fill="#ffd23f"/>'+
+    '<g fill="#6ec1f0"><path class="a-drip" d="M94 54 q2 4 0 6 q-2 -2 0 -6Z"/><path class="a-drip" style="animation-delay:.5s" d="M90 58 q2 4 0 6 q-2 -2 0 -6Z"/><path class="a-drip" style="animation-delay:1s" d="M97 60 q2 4 0 6 q-2 -2 0 -6Z"/></g>'},
+  /* Sommer */
+  drachen:{n:"Drachen",svg:
+    '<g class="a-sway" style="transform-origin:50px 60px"><path d="M50 6 L80 36 L50 70 L20 36Z" fill="#ff5a5a"/><path d="M50 6 L80 36 L50 36Z" fill="#ffd23f"/><path d="M20 36 L50 36 L50 70Z" fill="#4aa8ff"/><path d="M50 6 V70 M20 36 H80" stroke="#fff" stroke-width="2"/>'+
+    '<circle cx="42" cy="32" r="2.6" fill="'+INK+'"/><circle cx="58" cy="32" r="2.6" fill="'+INK+'"/><path d="M45 40 Q50 44 55 40" stroke="'+INK+'" stroke-width="2" fill="none" stroke-linecap="round"/>'+
+    '<path d="M50 70 C40 78 60 84 48 94" stroke="'+INK+'" stroke-width="1.8" fill="none"/><path d="M42 76 l6 2 l-6 3Z M52 84 l-6 2 l6 3Z" fill="#ff7aa8"/></g>'},
+  sonnenblume:{n:"Sonnenblume",svg:
+    '<path d="M50 60 V96" stroke="#4fa65a" stroke-width="5" stroke-linecap="round"/><ellipse cx="38" cy="82" rx="11" ry="5" transform="rotate(-30 38 82)" fill="#5fb85f"/><ellipse cx="62" cy="86" rx="11" ry="5" transform="rotate(30 62 86)" fill="#5fb85f"/>'+
+    '<g class="a-twinkle" style="transform-origin:50px 40px">'+(function(){var p="";for(var i=0;i<12;i++)p+='<ellipse cx="50" cy="15" rx="7" ry="13" fill="'+(i%2?"#ffc93d":"#ffd23f")+'" transform="rotate('+(i*30)+' 50 40)"/>';return p})()+
+    '<circle cx="50" cy="40" r="15" fill="#8a5a3b"/>'+eyes(45,55,38,2.4)+'<path d="M45 44 Q50 48 55 44" stroke="#fff3c4" stroke-width="2" fill="none" stroke-linecap="round"/></g>'},
+  frosch:{n:"Frosch",svg:'<g class="a-hop">'+shadow(30)+
+    '<ellipse cx="26" cy="86" rx="12" ry="6" fill="#4fa65a"/><ellipse cx="74" cy="86" rx="12" ry="6" fill="#4fa65a"/>'+
+    '<ellipse cx="50" cy="66" rx="30" ry="24" fill="#6cc46c"/><ellipse cx="50" cy="74" rx="18" ry="14" fill="#c9eeb0"/>'+
+    '<circle cx="34" cy="42" r="12" fill="#6cc46c"/><circle cx="66" cy="42" r="12" fill="#6cc46c"/><circle cx="34" cy="42" r="8" fill="#fff"/><circle cx="66" cy="42" r="8" fill="#fff"/>'+
+    eyes(35,65,43,4)+'<path d="M36 62 Q50 72 64 62" stroke="'+INK+'" stroke-width="2.8" fill="none" stroke-linecap="round"/>'+cheeks(30,70,60)+'</g>'},
+  melone:{n:"Wassermelone",svg:'<g class="a-hop">'+shadow(36)+
+    '<path d="M10 40 A40 40 0 0 0 90 40 Z" fill="#5fb85f"/><path d="M15 40 A35 35 0 0 0 85 40 Z" fill="#fff6e0"/><path d="M19 40 A31 31 0 0 0 81 40 Z" fill="#ff5a6e"/>'+
+    '<g fill="'+INK+'"><ellipse cx="36" cy="52" rx="2" ry="3.2"/><ellipse cx="50" cy="58" rx="2" ry="3.2"/><ellipse cx="64" cy="52" rx="2" ry="3.2"/><ellipse cx="42" cy="64" rx="2" ry="3.2"/><ellipse cx="58" cy="64" rx="2" ry="3.2"/></g>'+
+    eyes(42,58,44,2.6)+'<path d="M46 48 Q50 51 54 48" stroke="'+INK+'" stroke-width="2" fill="none" stroke-linecap="round"/>'+cheeks(36,64,47)+'</g>'},
+  muschel:{n:"Muschel",svg:'<circle class="a-glow" cx="50" cy="54" r="38" fill="#fff3c4" opacity=".3"/>'+
+    '<path d="M50 88 L14 46 C14 26 30 14 50 14 C70 14 86 26 86 46Z" fill="#ffb3c7"/>'+
+    '<path d="M50 88 L22 30 M50 88 L36 18 M50 88 V14 M50 88 L64 18 M50 88 L78 30" stroke="#ff8fae" stroke-width="3" stroke-linecap="round"/>'+
+    '<path d="M38 82 L50 92 L62 82 L58 76 L42 76Z" fill="#ff8fae"/><circle cx="50" cy="56" r="8" fill="#fff"/><circle cx="47" cy="53" r="2.5" fill="#fff" opacity=".9"/>'+spark(74,22,6,0)},
+  eis:{n:"Eis",svg:'<g class="a-sway" style="transform-origin:50px 94px">'+
+    '<path d="M32 50 L50 96 L68 50Z" fill="#e8b46a"/><path d="M36 58 L60 82 M44 52 L64 68 M64 58 L42 84 M56 52 L36 70" stroke="#c98a3c" stroke-width="2"/>'+
+    '<circle cx="40" cy="44" r="14" fill="#9ee6c8"/><circle cx="60" cy="44" r="14" fill="#ffb3c7"/><circle cx="50" cy="28" r="15" fill="#fff3c4"/>'+
+    '<circle cx="50" cy="12" r="5" fill="#e8465a"/><path d="M50 8 Q54 2 58 4" stroke="#4fa65a" stroke-width="2" fill="none"/>'+
+    eyes(45,55,28,2.4)+'<path d="M46 33 Q50 36 54 33" stroke="'+INK+'" stroke-width="1.8" fill="none" stroke-linecap="round"/>'+
+    '<g stroke-width="2.4" stroke-linecap="round"><path d="M38 40 l3 2" stroke="#4aa8ff"/><path d="M62 38 l3 -2" stroke="#ffd23f"/><path d="M58 48 l2 3" stroke="#8d6bff"/><path d="M34 48 l-2 2" stroke="#ff5a8a"/></g></g>'},
+  krabbe:{n:"Krabbe",svg:shadow(34)+
+    '<g class="a-wag" style="transform-origin:24px 64px"><path d="M24 64 L14 42" stroke="#ff5a4a" stroke-width="5" stroke-linecap="round"/><path d="M14 42 C4 40 4 26 14 24 L16 34 L22 28 C26 36 22 42 14 42Z" fill="#ff5a4a"/></g>'+
+    '<g class="a-wag" style="transform-origin:76px 64px;animation-delay:.4s"><path d="M76 64 L86 42" stroke="#ff5a4a" stroke-width="5" stroke-linecap="round"/><path d="M86 42 C96 40 96 26 86 24 L84 34 L78 28 C74 36 78 42 86 42Z" fill="#ff5a4a"/></g>'+
+    '<path d="M28 74 L16 84 M32 80 L24 90 M72 74 L84 84 M68 80 L76 90" stroke="#ff5a4a" stroke-width="4" stroke-linecap="round"/>'+
+    '<ellipse cx="50" cy="68" rx="26" ry="18" fill="#ff6b5a"/><path d="M42 52 V40 M58 52 V40" stroke="#ff5a4a" stroke-width="4"/>'+
+    '<circle cx="42" cy="38" r="6" fill="#fff"/><circle cx="58" cy="38" r="6" fill="#fff"/><circle cx="43" cy="39" r="3" fill="'+INK+'"/><circle cx="59" cy="39" r="3" fill="'+INK+'"/>'+
+    '<path d="M43 72 Q50 78 57 72" stroke="'+INK+'" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+cheeks(36,64,68)},
+  boot:{n:"Segelboot",svg:'<g class="a-sway" style="transform-origin:50px 80px">'+
+    '<path d="M50 10 V70" stroke="#8a5a3b" stroke-width="3"/><path d="M52 14 L80 62 L52 62Z" fill="#fff"/><path d="M48 24 L26 62 L48 62Z" fill="#ffd23f"/><path d="M50 10 L62 14 L50 18Z" fill="#e8465a"/>'+
+    '<path d="M16 68 L84 68 L74 84 L26 84Z" fill="#e8465a"/><circle cx="38" cy="75" r="3" fill="#fff"/><circle cx="50" cy="75" r="3" fill="#fff"/><circle cx="62" cy="75" r="3" fill="#fff"/></g>'+
+    '<path d="M4 88 Q16 82 28 88 T52 88 T76 88 T100 88 V100 H4Z" fill="#4aa8ff" opacity=".85"/>'},
+  /* Herbst */
+  ahorn:{n:"Ahornblatt",svg:'<g class="a-sway" style="transform-origin:50px 90px">'+
+    '<path d="M50 70 V96" stroke="#8a4a1f" stroke-width="3.5" stroke-linecap="round"/>'+
+    '<path d="M50 8 L58 30 L74 22 L68 42 L90 40 L76 56 L84 64 L60 64 L62 82 L50 72 L38 82 L40 64 L16 64 L24 56 L10 40 L32 42 L26 22 L42 30Z" fill="#e0541b" stroke="#e0541b" stroke-width="5" stroke-linejoin="round"/>'+
+    '<path d="M50 72 V16 M50 52 L76 44 M50 52 L24 44 M50 62 L72 62 M50 62 L28 62" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/></g>'},
+  pilz:{n:"Pilz",svg:'<g class="a-sway" style="transform-origin:50px 92px">'+shadow(26)+
+    '<path d="M36 52 C34 70 34 84 38 90 L62 90 C66 84 66 70 64 52Z" fill="#fff3dc"/>'+eyes(44,56,70,2.6)+'<path d="M45 77 Q50 81 55 77" stroke="'+INK+'" stroke-width="2" fill="none" stroke-linecap="round"/>'+cheeks(39,61,76)+
+    '<path d="M10 54 C10 26 28 12 50 12 C72 12 90 26 90 54 C90 58 86 60 80 60 L20 60 C14 60 10 58 10 54Z" fill="#e8465a"/>'+
+    '<circle cx="32" cy="32" r="6" fill="#fff"/><circle cx="56" cy="24" r="5" fill="#fff"/><circle cx="72" cy="40" r="6" fill="#fff"/><circle cx="46" cy="46" r="4" fill="#fff"/><circle cx="22" cy="48" r="3.5" fill="#fff"/></g>'},
+  igel:{n:"Igel",svg:'<g class="a-hop">'+shadow(34)+
+    '<path d="M18 80 L14 68 L22 66 L18 54 L28 56 L28 42 L38 48 L42 34 L50 44 L58 32 L62 46 L72 38 L72 52 L84 50 L80 62 L90 66 L84 76 L88 84 Z" fill="#8a5a3b" stroke="#8a5a3b" stroke-width="3" stroke-linejoin="round"/>'+
+    '<path d="M30 60 l6 -6 M44 52 l4 -8 M60 52 l4 -7 M72 60 l6 -5" stroke="#6b4428" stroke-width="2.5" stroke-linecap="round"/>'+
+    '<path d="M14 86 C10 74 20 64 34 66 C44 68 48 80 44 88 Z" fill="#f2d3a8"/><ellipse cx="22" cy="80" rx="3" ry="2.4" fill="'+INK+'"/>'+
+    '<g class="a-blink" style="transform-origin:50% 74%"><circle cx="31" cy="74" r="2.6" fill="'+INK+'"/></g><circle cx="35" cy="80" r="3.6" fill="#ff8fa3" opacity=".55"/>'+
+    '<circle cx="64" cy="40" r="8" fill="#e8465a"/><path d="M64 32 Q66 26 70 26" stroke="#4fa65a" stroke-width="2.4" fill="none"/></g>'},
+  kuerbis:{n:"Kürbis",svg:shadow(36)+
+    '<path d="M50 26 Q50 14 58 10" stroke="#4fa65a" stroke-width="6" stroke-linecap="round" fill="none"/><ellipse cx="64" cy="18" rx="9" ry="5" transform="rotate(-20 64 18)" fill="#5fb85f"/>'+
+    '<ellipse cx="30" cy="60" rx="20" ry="28" fill="#ff8a1f"/><ellipse cx="70" cy="60" rx="20" ry="28" fill="#ff8a1f"/><ellipse cx="50" cy="60" rx="20" ry="30" fill="#ff9d3a"/>'+
+    eyes(42,58,56,3)+'<path d="M40 68 Q50 76 60 68" stroke="'+INK+'" stroke-width="2.6" fill="none" stroke-linecap="round"/>'+cheeks(34,66,66)},
+  kastanie:{n:"Kastanie",svg:shadow(34)+
+    '<path d="M60 90 C44 90 40 70 50 56 C58 46 82 46 88 62 C94 78 80 90 60 90Z" fill="#7fbf4f"/>'+
+    '<g stroke="#5f9f38" stroke-width="2.4" stroke-linecap="round"><path d="M52 58 l-5 -5 M62 50 l0 -7 M76 50 l4 -6 M86 60 l7 -2 M90 74 l7 2 M84 86 l5 5 M66 90 l0 7 M50 84 l-6 4 M46 70 l-7 0"/></g>'+
+    '<path d="M38 90 C18 90 10 74 16 60 C22 46 46 42 56 54 C66 66 60 90 38 90Z" fill="#8a4a24"/>'+
+    '<path d="M18 58 C24 46 46 42 56 54 C50 58 30 60 18 58Z" fill="#d9b48a"/><ellipse cx="28" cy="72" rx="6" ry="4" transform="rotate(-30 28 72)" fill="#fff" opacity=".35"/>'+
+    eyes(32,46,72,2.6)+'<path d="M34 80 Q39 84 44 80" stroke="#fff3dc" stroke-width="2" fill="none" stroke-linecap="round"/>'},
+  eichhoernchen:{n:"Eichhörnchen",svg:shadow(30)+
+    '<g class="a-wag" style="transform-origin:62px 86px"><path d="M60 88 C92 92 98 56 82 30 C74 18 60 24 66 36 C76 54 70 72 56 76Z" fill="#c9622b"/><path d="M80 34 C86 46 86 60 80 70" stroke="#e08a4a" stroke-width="5" fill="none" stroke-linecap="round"/></g>'+
+    '<ellipse cx="44" cy="72" rx="18" ry="20" fill="#d9733b"/><ellipse cx="42" cy="76" rx="9" ry="12" fill="#f5d6b0"/>'+
+    '<path d="M28 34 L30 18 L38 30Z M52 30 L56 16 L60 30Z" fill="#d9733b"/><circle cx="44" cy="42" r="16" fill="#d9733b"/>'+
+    eyes(38,50,40,2.6)+'<ellipse cx="44" cy="47" rx="2.6" ry="2" fill="'+INK+'"/>'+cheeks(33,55,48)+
+    '<ellipse cx="44" cy="64" rx="7" ry="8" fill="#8a4a24"/><path d="M37 60 C40 55 48 55 51 60Z" fill="#c9a46a"/><ellipse cx="36" cy="66" rx="4" ry="3" fill="#d9733b"/><ellipse cx="52" cy="66" rx="4" ry="3" fill="#d9733b"/>'},
+  apfel:{n:"Apfel",svg:'<g class="a-sway" style="transform-origin:50px 92px">'+shadow(28)+
+    '<path d="M50 30 Q48 18 54 10" stroke="#7a4a1f" stroke-width="4" stroke-linecap="round" fill="none"/><ellipse cx="64" cy="18" rx="11" ry="5.5" transform="rotate(-25 64 18)" fill="#5fb85f"/>'+
+    '<path d="M50 32 C36 22 14 30 16 56 C18 80 34 92 50 86 C66 92 82 80 84 56 C86 30 64 22 50 32Z" fill="#e8465a"/>'+
+    '<ellipse cx="32" cy="46" rx="6" ry="10" transform="rotate(20 32 46)" fill="#fff" opacity=".35"/>'+eyes(42,58,58,3)+'<path d="M44 66 Q50 71 56 66" stroke="'+INK+'" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+cheeks(35,65,64)+'</g>'},
+  schirm:{n:"Regenschirm",svg:
+    '<g fill="#6ec1f0"><path class="a-drip" d="M14 6 q3 6 0 9 q-3 -3 0 -9Z"/><path class="a-drip" style="animation-delay:.6s" d="M86 4 q3 6 0 9 q-3 -3 0 -9Z"/><path class="a-drip" style="animation-delay:1.2s" d="M50 0 q3 6 0 9 q-3 -3 0 -9Z"/></g>'+
+    '<g class="a-sway" style="transform-origin:50px 50px"><path d="M50 50 V84 Q50 92 42 92 Q36 92 36 86" stroke="#5a3a2a" stroke-width="4" fill="none" stroke-linecap="round"/>'+
+    '<path d="M8 50 C8 26 28 14 50 14 C72 14 92 26 92 50 C86 44 78 44 71 50 C64 44 57 44 50 50 C43 44 36 44 29 50 C22 44 14 44 8 50Z" fill="#ffd23f"/>'+
+    '<path d="M29 50 C30 34 38 20 50 14 C42 24 38 36 36 46Z M71 50 C70 34 62 20 50 14 C58 24 62 36 64 46Z" fill="#ff8a1f"/><path d="M50 14 V10" stroke="#5a3a2a" stroke-width="3" stroke-linecap="round"/></g>'}
+});
+/* alte Kennungen aus früheren Fotos */
+var OLD_IDS={f1:"schmetterling",f2:"tulpen",f3:"hase",f4:"kueken",f5:"biene",f6:"marienkaefer",s1:"drachen",s2:"sonnenblume",s3:"frosch",s4:"melone",s5:"muschel",s6:"eis",h1:"ahorn",h2:"pilz",h3:"igel",h4:"kuerbis",h5:"kastanie",h6:"eichhoernchen"};
+Object.keys(OLD_IDS).forEach(function(k){TREASURES[k]=TREASURES[OLD_IDS[k]]});
+SEASONS.fruehling.pool=["schmetterling","tulpen","hase","kueken","biene","marienkaefer","schnecke","giesskanne"];
+SEASONS.sommer.pool=["drachen","sonnenblume","frosch","melone","muschel","eis","krabbe","boot"];
+SEASONS.herbst.pool=["ahorn","pilz","igel","kuerbis","kastanie","eichhoernchen","apfel","schirm"];
 var SCROLL_SVG='<circle class="a-glow" cx="50" cy="52" r="40" fill="#ffd23f" opacity=".3"/>'+
   '<rect x="24" y="24" width="52" height="54" rx="4" fill="#fff7e0"/><ellipse cx="50" cy="24" rx="30" ry="6" fill="#f0dfb8"/><ellipse cx="50" cy="78" rx="30" ry="6" fill="#f0dfb8"/>'+
   '<path d="M33 38 H67 M33 47 H67 M33 56 H60" stroke="#d6c29a" stroke-width="3" stroke-linecap="round"/><circle cx="62" cy="68" r="7" fill="#e8465a"/>'+
