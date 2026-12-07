@@ -832,7 +832,7 @@ const KAL = {
     doors:["Dreh den Spieß um","Vorher/Nachher","Dein Ich-Profil","Einmal sagen, immer gemerkt","Nachschärfen statt neu anfangen","Der Elternbrief zur Weihnachtsfeier",
       "Dein Stil-Guide","Dein erstes Weihnachts-Arbeitsblatt","Aus Notizen wird Ordnung","Die letzte Schulwoche","Platzhalter-Prompts","Die Weihnachtsstunde",
       "Schülerdaten, aber sicher","Den Lehrplan befragen","Der Faktencheck","Aufgaben, die Denken verlangen","Das Elterngespräch üben","Fake News und Deepfakes",
-      "Dein Loadout","Das Montags-Ritual","Deine Leitplanken","Dein Jahresrückblick","Bist du KI-fit?","Dein Geschenk"]
+      "Bau dir dein eigenes Tool","Das Montags-Ritual","Deine Leitplanken","Dein Jahresrückblick","Bist du KI-fit?","Dein Geschenk"]
   }
 };
 
@@ -1289,22 +1289,24 @@ Object.assign(INHALT.B, {
    ],
    "text": "Datenschutz, Fakten, Prüfungen, schwierige Gespräche: KI hilft dir auch bei den heiklen Themen – wenn du die Regeln kennst."
   },
-  "tomorrow": "Dein Loadout: Wir sortieren alles, was du in 18 Tagen gebaut hast – auf einer Seite."
+  "tomorrow": "Bau dir dein eigenes Tool: ein kleines Tool für deine Klasse – ganz ohne Programmieren."
  },
  "19": {
-  "why": "Ein KI-Setup funktioniert nur, wenn du weißt, wo was liegt. Heute wird daraus ein Spickzettel – und Claude baut ihn dir als eigene Seite.",
-  "hack": "Lass Claude aus deinem Loadout ein Artefakt bauen: eine übersichtliche Seite zum Ausdrucken.",
+  "pain": "„Ich hätte da so eine Idee für meine Klasse: eine Belohnungsleiste mit unserem Maskottchen für die Tafel … Aber programmieren kann ich nicht.“",
+  "why": "Musst du auch nicht. Meinen Ruhe-Yeti von Tür 10 hab ich mir mit Claude gebaut, ohne eine einzige Zeile selbst zu schreiben. Heute baust du dein eigenes kleines Tool für deine Klasse – Claude zeigt es dir als Artefakt direkt neben dem Chat.",
+  "hack": "Beschreib Claude, was dein Tool können soll: Ziel, Figur, was passiert und welche Belohnung es gibt. Claude baut es dir als Artefakt, das du am Beamer zeigen kannst.",
+  "prompt": "Ich möchte für meine Klasse ein kleines Tool für den Beamer, damit [Ziel, z. B. ruhige Arbeitsphasen für alle sichtbar belohnt werden].\n\nKlasse: [z. B. Klasse 5, 27 Kinder]\nUnsere Figur: [z. B. unser Klassenmaskottchen, die Eule Ella]\n\nBau es mir als Artefakt:\n1. Unsere Figur groß in der Mitte, darunter eine Leiste.\n2. Zwei große Knöpfe für mich: „Leise“ und „Zu laut“. Bei „Leise“ füllt sich die Leiste und die Figur freut sich. Bei „Zu laut“ wird sie grummelig – was schon gefüllt ist, bleibt aber.\n3. Eine Belohnung, wenn die Leiste voll ist: [z. B. Konfetti und „5 Minuten Freiarbeit“].\n\nRegeln: keine Namen von Schülerinnen und Schülern, kein Mikrofon, keine Anmeldung, nichts wird gespeichert oder verschickt. Große Schrift, gut lesbar aus der letzten Reihe.\n\nStell mir vorher höchstens 3 Rückfragen.",
+  "fallback": "Du hast eine andere Idee? Beschreib sie statt der Liste – Hauptsache, ohne Namen.",
+  "dauer": 10,
   "steps": [
-   "Pass die Klammern an und schick den Prompt.",
-   "Das Ergebnis öffnet sich neben dem Chat als Artefakt. Schärf nach, z. B. „Größere Schrift“ oder „Mehr Farbe“.",
-   "Lade es herunter oder druck es aus und häng es neben deinen Bildschirm."
+   "Füll die Klammern aus, schick den Prompt und beantworte Claudes Rückfragen.",
+   "Dein Tool öffnet sich neben dem Chat als Artefakt. Klick es einmal durch.",
+   "Schärf einmal nach, z. B. „Mach die Knöpfe größer“ oder „Lass die Figur bei voller Leiste tanzen“ – und zeig es am Montag am Beamer."
   ],
-  "safe": "Auf den Spickzettel gehören Orte und Regeln – keine Inhalte und keine Daten.",
+  "safe": "Im Artefakt funktioniert das Mikrofon nicht – deshalb drückst du die Knöpfe. Für meinen Ruhe-Yeti mit Mikrofon braucht es eine eigene Webseite. Keine Namen und keine Fotos von Schülerinnen und Schülern ins Tool. Teilen oder herunterladen kannst du es über die Schaltflächen am Artefakt.",
   "gpt": "In ChatGPT heißt das Gegenstück Canvas.",
-  "tomorrow": "4. Advent: dein Montags-Ritual – 10 Minuten, die deine ganze Woche sortieren. Plus dein drittes Geschenk.",
-  "pain": "„18 Tage, viele Prompts, ein Profil, ein Material-Standard … Ehrlich gesagt verliere ich langsam den Überblick.“",
-  "prompt": "Erstelle mir als Artefakt eine übersichtliche Seite „Mein KI-Setup“. Darauf soll stehen, was ich habe und wo es liegt:\n\n- Ich-Profil, Stil und Material-Standard: in den Claude-Einstellungen unter Konto\n- Prompt-Bibliothek: [wo deine Notiz liegt]\n- Datenschutz-Ampel: Grün, Gelb, Rot mit je 2 Beispielen\n- Prüfroutine: der Satz „Was davon ist unsicher?“\n- Masterprompt Lernplakat: [wo du ihn gespeichert hast]\n- Meine 5 Nachschärf-Sätze\n\nMach es übersichtlich, passend für eine Druckseite, mit einem Kästchen zum Abhaken für alles, was ich schon eingerichtet habe.",
-  "note": "Artefakte können noch viel mehr – das vertiefen wir im Workshop"
+  "note": "Artefakte können noch viel mehr – das vertiefen wir im Workshop",
+  "tomorrow": "4. Advent: dein Montags-Ritual – 10 Minuten, die deine ganze Woche sortieren. Plus dein drittes Geschenk."
  },
  "20": {
   "why": "Wer die Woche einmal sortiert, muss sie nicht jeden Tag neu sortieren. Dafür reichen 10 Minuten – und ein fester Prompt.",
